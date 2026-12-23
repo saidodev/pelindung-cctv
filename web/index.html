@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f5b45" />
+    <meta
+      name="description"
+      content="Daftar kamera CCTV Kota Bandung per kecamatan — cari kamera di area Anda dan buka stream-nya dari ponsel."
+    />
+    <title>CCTV Kota Bandung — PELINDUNG</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/barlow-400-latin.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/barlow-condensed-700-latin.woff2" />
+    <link rel="stylesheet" href="/assets/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#daftar">Lewati ke daftar kamera</a>
+
+    <header class="masthead">
+      <div class="masthead__plate">
+        <div class="masthead__id">
+          <span class="shield" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2.5 20 6v6.2c0 4.6-3.4 8.1-8 9.3-4.6-1.2-8-4.7-8-9.3V6l8-3.5Z" />
+              <circle cx="12" cy="11" r="2.6" />
+              <path d="M15.5 11h2.2" />
+            </svg>
+          </span>
+          <div>
+            <p class="masthead__org">PELINDUNG · Pemantauan Lingkungan Kota Bandung</p>
+            <h1 class="masthead__title">CCTV Bandung</h1>
+          </div>
+        </div>
+        <div class="masthead__stat">
+          <span class="masthead__count" id="total-count">···</span>
+          <span class="masthead__unit">kamera</span>
+        </div>
+      </div>
+      <p class="masthead__meta" id="masthead-meta">Memuat data CCTV…</p>
+    </header>
+
+    <div class="toolbar" id="toolbar">
+      <div class="toolbar__row">
+        <label class="search">
+          <span class="search__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="6.5" />
+              <path d="m16 16 4.5 4.5" stroke-linecap="square" />
+            </svg>
+          </span>
+          <input
+            id="search"
+            type="search"
+            placeholder="Cari kamera atau jalan"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            enterkeyhint="search"
+            aria-label="Cari kamera CCTV"
+          />
+        </label>
+        <label class="dinas-filter">
+          <span class="sr-only">Filter instansi pengelola</span>
+          <select id="dinas" aria-label="Filter instansi pengelola">
+            <option value="">Semua dinas</option>
+          </select>
+          <span class="dinas-filter__arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </span>
+        </label>
+      </div>
+      <div class="toolbar__status">
+        <p id="result-meta" aria-live="polite">—</p>
+        <button id="reset" type="button" hidden>Bersihkan</button>
+      </div>
+    </div>
+
+    <main id="daftar">
+      <div class="state" id="state-loading" aria-hidden="true">
+        <p class="state__text">Menyusun daftar per kecamatan…</p>
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+      </div>
+
+      <div class="state state--error" id="state-error" hidden>
+        <p class="state__title">Daftar CCTV gagal dimuat</p>
+        <p class="state__text" id="error-detail">Periksa koneksi Anda, lalu coba lagi.</p>
+        <button id="retry" type="button" class="btn btn--primary">Coba lagi</button>
+      </div>
+
+      <div class="state" id="state-empty" hidden>
+        <p class="state__title">Tidak ada kamera yang cocok</p>
+        <p class="state__text">Coba kata kunci lain, atau bersihkan filter.</p>
+        <button id="empty-reset" type="button" class="btn">Bersihkan filter</button>
+      </div>
+
+      <ol class="areas" id="areas"></ol>
+    </main>
+
+    <footer class="foot">
+      <p>
+        Sumber data: <a href="https://pelindung.bandung.go.id" rel="noopener">pelindung.bandung.go.id</a>.
+        Daftar di-cache di server hingga 24 jam; stream video dibuka dari host aslinya.
+      </p>
+    </footer>
+
+    <button class="rail-plate" id="rail-plate" type="button" hidden>
+      <span class="rail-plate__label">Area</span>
+      <span class="rail-plate__name" id="rail-plate-name"></span>
+      <span class="rail-plate__count" id="rail-plate-count"></span>
+    </button>
+
+    <noscript>
+      <p class="state__text" style="padding: 16px">Halaman ini memerlukan JavaScript untuk menampilkan daftar CCTV.</p>
+    </noscript>
+    <script type="module" src="/assets/main.js"></script>
+  </body>
+</html>

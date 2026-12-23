@@ -1,0 +1,20 @@
+[Unit]
+Description=pelindung-cctv API + capture (Hono/Bun, disk)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/pelindung-cctv-api
+Environment=PORT=3012
+Environment=HOST=0.0.0.0
+Environment=FFMPEG=/usr/bin/ffmpeg
+ExecStart=/home/ubuntu/.bun/bin/bun run server/index.ts
+Restart=always
+RestartSec=3
+StandardOutput=append:/home/ubuntu/pelindung-cctv-api/api.log
+StandardError=append:/home/ubuntu/pelindung-cctv-api/api.log
+
+[Install]
+WantedBy=multi-user.target

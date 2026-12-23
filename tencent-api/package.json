@@ -1,0 +1,15 @@
+{
+  "name": "pelindung-cctv-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "bun run server/index.ts",
+    "dev": "bun run server/index.ts",
+    "backfill": "bun run scripts/backfill.ts",
+    "maps": "bun run scripts/map_agent.ts"
+  },
+  "dependencies": {
+    "hono": "1.4.7",
+    "pngjs": "^7.0.0"
+  }
+}

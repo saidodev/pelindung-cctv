@@ -1,0 +1,18 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "pelindung-cctv",
+      "dependencies": {
+        "hono": "1.4.7",
+        "pngjs": "^7.0.0",
+      },
+    },
+  },
+  "packages": {
+    "hono": ["hono@1.4.7", "", {}, "sha512-AX5EctMt7hIVLamd9o2zFZ93JTkZnYa4vIrcU8B15ovhon7EullN4KSRGKekuN7JXm9G+/0TLw8t7Lkgadstmw=="],
+
+    "pngjs": ["pngjs@7.0.0", "", {}, "sha512-LKWqWJRhstyYo9pGvgor/ivk2w94eSjE3RGVuzLGlr3NmD8bf7RcYGze1mNdEHRP6TRP6rMuDHk5t44hnTRyow=="],
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "pelindung-cctv",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun run server/dev.ts",
+    "build": "bun run build.ts",
+    "deploy": "wrangler pages deploy dist --project-name pelindung-cctv"
+  }
+}

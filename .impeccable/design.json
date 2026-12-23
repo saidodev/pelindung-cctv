@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-22T06:00:00.000Z",
+  "title": "Design System: PELINDUNG CCTV Bandung",
+  "extensions": {
+    "colorMeta": {
+      "sign-green": { "role": "primary", "displayName": "Sign Green", "canonical": "#0f5b45" },
+      "signal-blue": { "role": "secondary", "displayName": "Signal Blue", "canonical": "#164a94" },
+      "caution-yellow": { "role": "tertiary", "displayName": "Caution Yellow", "canonical": "#f3c430" },
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "#edefe7" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Judul halaman, nama kecamatan, angka jumlah." },
+      "body": { "displayName": "Body", "purpose": "Nama kamera, URL stream, teks UI." },
+      "label": { "displayName": "Label", "purpose": "Organisasi, status, caption field, tag dinas." }
+    },
+    "shadows": [
+      { "name": "floating-plate", "value": "0 10px 24px rgba(10,40,30,0.28)", "purpose": "Papan area mengambang di bawah." }
+    ],
+    "motion": [
+      { "name": "unfold", "value": "0.18s cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Buka panel area dan papan mengambang." },
+      { "name": "state-color", "value": "0.15s linear", "purpose": "Perubahan warna papan tertutup ↔ terbuka." }
+    ],
+    "breakpoints": [{ "name": "md", "value": "700px" }]
+  },
+  "components": [
+    {
+      "name": "Papan Area",
+      "kind": "card",
+      "refersTo": "area-plate",
+      "description": "Header kecamatan yang bisa dibuka; sel jumlah di kiri, chevron di kanan.",
+      "html": "<details class=\"ds-area\"><summary><span class=\"ds-area-count\">50</span><span class=\"ds-area-name\">COBLONG</span><span class=\"ds-area-chev\">⌄</span></summary></details>",
+      "css": ".ds-area{border:2px solid #0f5b45;border-radius:4px;background:#fbfcf7;overflow:hidden}.ds-area summary{display:grid;grid-template-columns:60px 1fr 34px;align-items:center;min-height:58px;list-style:none;cursor:pointer}.ds-area-count{align-self:stretch;display:flex;align-items:center;justify-content:center;background:#0f5b45;color:#f4f6ee;font:700 27px 'Barlow Condensed',sans-serif}.ds-area-name{font:700 22px 'Barlow Condensed',sans-serif;letter-spacing:.014em}.ds-area[open] summary{background:#0f5b45;color:#f4f6ee}.ds-area[open] .ds-area-count{background:#fbfcf7;color:#0f5b45}"
+    },
+    {
+      "name": "Tombol Buka Stream",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Aksi utama membuka URL stream di tab baru.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">BUKA STREAM</a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:4px;background:#164a94;color:#fff;font:600 12.5px Barlow,sans-serif;letter-spacing:.05em;text-transform:uppercase;text-decoration:none}.ds-btn-primary:hover{background:#103976}"
+    },
+    {
+      "name": "Tombol Sekunder",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Salin URL / aksi ringan.",
+      "html": "<button class=\"ds-btn\">SALIN URL</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:4px;border:2px solid #0f5b45;background:#fff;color:#0f5b45;font:600 12.5px Barlow,sans-serif;letter-spacing:.05em;text-transform:uppercase;cursor:pointer}.ds-btn:hover{background:#f1f6f1}"
+    },
+    {
+      "name": "Input Cari",
+      "kind": "input",
+      "refersTo": "search-input",
+      "description": "Pencarian kamera/jalan di toolbar sticky.",
+      "html": "<input class=\"ds-search\" placeholder=\"Cari kamera atau jalan\" />",
+      "css": ".ds-search{height:46px;width:100%;border:2px solid #0f5b45;border-radius:4px;background:#fff;padding:0 12px;font:500 15.5px Barlow,sans-serif}.ds-search:focus{border-color:#164a94;outline:3px solid #f3c430;outline-offset:2px}"
+    },
+    {
+      "name": "Select Dinas",
+      "kind": "input",
+      "refersTo": "dinas-select",
+      "description": "Filter instansi pengelola.",
+      "html": "<select class=\"ds-select\"><option>Semua dinas</option></select>",
+      "css": ".ds-select{height:46px;border:2px solid #0f5b45;border-radius:4px;background:#fff;padding:0 9px;font:600 11.5px Barlow,sans-serif;letter-spacing:.04em;text-transform:uppercase}"
+    },
+    {
+      "name": "Papan Mengambang Area",
+      "kind": "custom",
+      "description": "Penanda area yang sedang dibaca; klik menggulir ke papannya.",
+      "html": "<button class=\"ds-rail\"><span>Area</span><b>COBLONG</b><i>50</i></button>",
+      "css": ".ds-rail{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:2px solid #f4f6ee;border-radius:4px;background:#0f5b45;color:#f4f6ee;box-shadow:0 10px 24px rgba(10,40,30,.28)}.ds-rail b{font:700 19px 'Barlow Condensed',sans-serif}.ds-rail i{background:#f3c430;color:#2a2205;border-radius:2px;padding:2px 6px;font:700 16px 'Barlow Condensed',sans-serif}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Papan Rambu Kota",
+    "overview": "Antarmuka ini meminjam bahasa visual papan rambu dan papan nama jalan Kota Bandung: bidang hijau rambu berbingkai garis putih enamel, angka besar yang langsung terbaca, aksen kuning hanya untuk jumlah/pilihan, dan biru petunjuk khusus untuk aksi membuka stream.",
+    "keyCharacteristics": [
+      "Bidang hijau rambu #0f5b45 sebagai shell dan state terbuka; kertas #edefe7 sebagai ground.",
+      "Papan kecamatan bersudut 4px dengan border 2px dan sel jumlah solid di kiri.",
+      "Tipografi Barlow Condensed kapital untuk judul/angka, Barlow untuk teks dan label.",
+      "Garis pohon 2px di kiri anak area + papan mengambang Area sebagai penanda posisi baca."
+    ],
+    "rules": [],
+    "dos": [
+      "Do gunakan --sign-green untuk kerangka papan dan state terbuka; simpan --signal-blue hanya untuk aksi stream/link.",
+      "Do pakai angka tabular Barlow Condensed untuk semua jumlah.",
+      "Do pertahankan target sentuh ≥42px dan border 2px."
+    ],
+    "donts": [
+      "Don't memakai kuning untuk dekorasi; kuning hanya jumlah/pilih/fokus.",
+      "Don't menambah shadow atau radius besar di luar papan mengambang.",
+      "Don't menambah peta tile atau pemutar HLS inline di permukaan ini."
+    ]
+  }
+}
